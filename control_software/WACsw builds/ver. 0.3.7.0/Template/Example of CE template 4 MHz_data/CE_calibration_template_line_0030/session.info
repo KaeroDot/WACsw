@@ -1,0 +1,137 @@
+====== COMMON SETUP ======
+
+
+#startmatrix:: comment
+        
+#endmatrix:: comment
+#startmatrix:: channel descriptors
+        "NI PXI-5922, sn. F22D5B, channel 0 | MUX: Generic multiplexer at PXI1Slot8 | PATH: PFI0"
+#endmatrix:: channel descriptors
+#startmatrix:: auxiliary HW descriptors
+        "Generic multiplexer at PXI1Slot8"
+#endmatrix:: auxiliary HW descriptors
+channels count:: 1
+sample data format:: mat-v4
+sample data variable name:: y
+temperature log time stamp variable name:: temp_sample
+temperature log variable name:: temp_data
+groups count:: 1
+temperature available:: 1
+temperature log available:: 1
+multiplexer enabled:: 1
+multiplexer descriptor:: Generic multiplexer at PXI1Slot8
+multiplexer sequence cycles:: 1
+#startmatrix:: multiplexer sequence
+        PFI0
+#endmatrix:: multiplexer sequence
+
+
+
+====== SETUP(S) FOR AVERAGE GROUPS ======
+
+
+#startsection:: measurement group 1
+        repetitions count:: 1
+
+        sub-records count:: 1
+        samples count:: 4000000
+        bit resolution:: 20
+        sampling rate [Sa/s]:: 4000000.00000000
+        #startmatrix:: voltage ranges [V]
+                5.00
+        #endmatrix:: voltage ranges [V]
+        
+        trigger mode:: Immediate
+        #startmatrix:: channel input mode
+                Single ended
+        #endmatrix:: channel input mode
+        
+        #startmatrix:: channel input Z
+                1 MOhm
+        #endmatrix:: channel input Z
+        
+        #startmatrix:: channel coupling
+                DC
+        #endmatrix:: channel coupling
+        
+        #startmatrix:: record sample data files
+                "RAW\G0001-A0001.mat"
+        #endmatrix:: record sample data files
+        
+        #startmatrix:: record samples counts
+                4000000
+        #endmatrix:: record samples counts
+        
+        #startmatrix:: sub-record sample offsets
+                0
+        #endmatrix:: sub-record sample offsets
+        
+        #startmatrix:: sub-record relative timestamps [s]
+                0.0000000000000000000
+        #endmatrix:: sub-record relative timestamps [s]
+        
+        #startmatrix:: record time increments [s]
+                2.50000000000000E-7
+        #endmatrix:: record time increments [s]
+        
+        #startmatrix:: record sample data gains [V]
+                5.5250876E-9
+        #endmatrix:: record sample data gains [V]
+        
+        #startmatrix:: record sample data offsets [V]
+                0.0000000
+        #endmatrix:: record sample data offsets [V]
+        
+        #startmatrix:: record relative timestamps [s]
+                62257.1922800000029
+        #endmatrix:: record relative timestamps [s]
+        
+        #startmatrix:: record absolute timestamps
+                2026-11-20T08:26:47.977625+01:00
+        #endmatrix:: record absolute timestamps
+        
+        #startmatrix:: record channel temperatures [deg C]
+                39.000
+        #endmatrix:: record channel temperatures [deg C]
+        
+#endsection:: measurement group 1
+
+
+====== MEASUREMENT SETUP CONFIGURATION ======
+
+
+#startsection:: measurement setup configuration
+        
+// Path to the digitizer correction file
+        digitizer corrections path:: 
+
+// Paths to the transducer correction files, one row per channel
+        #startmatrix:: transducer paths
+                
+        #endmatrix:: transducer paths
+        
+// Phase index to which each channel/transducer belongs (1, 2, 3, ...), one row per channel
+        #startmatrix:: channel phase indexes
+                
+        #endmatrix:: channel phase indexes
+        
+// Mapping of the digitizer channels to the transducers:
+// one row per transducer, each row contain index(es) of the attached channels (1 or 1;2, etc.)
+// for single-ended connection: one index per row
+// for differential connection: two indexes, first high-side, then low-side
+        #startmatrix:: transducer to digitizer channels mapping
+                
+        #endmatrix:: transducer to digitizer channels mapping
+        
+// Mapping of transducers to the multiplexing sequence cycles:
+// one row per transducer, each value is 1-based index of the sequence cycle, 1 is neutral value for no multiplex
+        #startmatrix:: transducer to multiplexing cycle mapping
+                
+        #endmatrix:: transducer to multiplexing cycle mapping
+        
+// Transducer connection to ADC is inverted? (one row per transducer):
+        #startmatrix:: transducer inverted
+                
+        #endmatrix:: transducer inverted
+        
+#endsection:: measurement setup configuration

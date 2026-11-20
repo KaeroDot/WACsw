@@ -1,0 +1,27 @@
+% === QWTB processing setup ===
+
+#startsection:: QWTB processing setup
+        algorithm id:: TWM-WRMS
+
+        calculate whole average at once:: 0
+        uncertainty mode:: none
+        level of confidence [-]:: 95.45
+        #startmatrix:: list of parameter names
+                
+        #endmatrix:: list of parameter names
+        
+        
+        #startsection:: algorithm configuration
+                        %       name;     fmt;abs;rel
+        #startmatrix:: number formats
+                rms;      si; 1e-9; 1e-7
+                dc;       si; 1e-9; 1e-7
+                spec_f;   si; 1e-9; 1e-7
+                spec_A;   si; 1e-9; 1e-7
+        #endmatrix:: number formats
+        #startmatrix:: graphs
+		spec_f; spec_A
+        #endmatrix:: graphs
+        spectrum:: spec_A
+        #endsection:: algorithm configuration
+#endsection:: QWTB processing setup

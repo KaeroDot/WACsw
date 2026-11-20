@@ -1,0 +1,78 @@
+% === QWTB processing setup ===
+
+#startsection:: QWTB processing setup
+        algorithm id:: TWM-WRMS
+
+        calculate whole average at once:: 0
+        uncertainty mode:: none
+        level of confidence [-]:: 95.45
+        #startmatrix:: list of parameter names
+                
+        #endmatrix:: list of parameter names
+        
+        
+        #startsection:: algorithm configuration
+                        %       name;     fmt;abs;rel
+        #startmatrix:: number formats
+                rms;      si; 1e-9; 1e-7
+                dc;       si; 1e-9; 1e-7
+                spec_f;   si; 1e-9; 1e-7
+                spec_A;   si; 1e-9; 1e-7
+        #endmatrix:: number formats
+        #startmatrix:: graphs
+		spec_f; spec_A
+        #endmatrix:: graphs
+        spectrum:: spec_A
+        #endsection:: algorithm configuration
+#endsection:: QWTB processing setup
+#startmatrix:: list
+        u1
+#endmatrix:: list
+#startsection:: u1
+        phase index:: 1
+        #startmatrix:: channel tag
+                u1
+        #endmatrix:: channel tag
+        #startmatrix:: variable names
+                spec_f
+                rms
+                dc
+                spec_A
+        #endmatrix:: variable names
+        #startsection:: spec_f
+                name:: spec_f
+                description:: Spectrum frequency
+                #startmatrix:: dimensions
+                        1441793; 1
+                #endmatrix:: dimensions
+                MAT file variable - value:: spec_f_v_u1
+        #endsection:: spec_f
+        #startsection:: rms
+                name:: rms
+                description:: RMS level
+                #startmatrix:: dimensions
+                        1; 1
+                #endmatrix:: dimensions
+                #startmatrix:: value
+                        0.710099075732938
+                #endmatrix:: value
+        #endsection:: rms
+        #startsection:: dc
+                name:: dc
+                description:: DC component
+                #startmatrix:: dimensions
+                        1; 1
+                #endmatrix:: dimensions
+                #startmatrix:: value
+                        -9.13700686805e-06
+                #endmatrix:: value
+        #endsection:: dc
+        #startsection:: spec_A
+                name:: spec_A
+                description:: Spectrum voltage channel
+                #startmatrix:: dimensions
+                        1441793; 1
+                #endmatrix:: dimensions
+                MAT file variable - value:: spec_A_v_u1
+        #endsection:: spec_A
+#endsection:: u1

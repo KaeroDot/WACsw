@@ -205,9 +205,10 @@
 		<Item Name="SS Measurement" Type="Folder">
 			<Item Name="Type definitions" Type="Folder">
 				<Item Name="SS measurement.ctl" Type="VI" URL="../SS Measurement/Type definitions/SS measurement.ctl"/>
+				<Item Name="SS run.ctl" Type="VI" URL="../SS Measurement/Type definitions/SS run.ctl"/>
 			</Item>
-			<Item Name="SS measure.vi" Type="VI" URL="../SS Measurement/SS measure.vi"/>
-			<Item Name="SS process.vi" Type="VI" URL="../SS Measurement/SS process.vi"/>
+			<Item Name="SS readings.vi" Type="VI" URL="../SS Measurement/SS readings.vi"/>
+			<Item Name="SS runs.vi" Type="VI" URL="../SS Measurement/SS runs.vi"/>
 		</Item>
 		<Item Name="SS Utilities" Type="Folder">
 			<Item Name="Copy CE template files for SS.vi" Type="VI" URL="../SS Utilities/Copy CE template files for SS.vi"/>
@@ -262,6 +263,9 @@
 			<Item Name="Wait with references.vi" Type="VI" URL="../Utilities/Wait with references.vi"/>
 		</Item>
 		<Item Name="afg_test.vi" Type="VI" URL="../../../../afg_test.vi"/>
+		<Item Name="Make SS run data folder.vi" Type="VI" URL="../SS Utilities/Make SS run data folder.vi"/>
+		<Item Name="Prepare SS folders and files.vi" Type="VI" URL="../SS Utilities/Prepare SS folders and files.vi"/>
+		<Item Name="SS measurements.vi" Type="VI" URL="../SS Measurement/SS measurements.vi"/>
 		<Item Name="test_33600A.vi" Type="VI" URL="../test_33600A.vi"/>
 		<Item Name="test_F5730.vi" Type="VI" URL="../test_F5730.vi"/>
 		<Item Name="testoct.vi" Type="VI" URL="../testoct.vi"/>

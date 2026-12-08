@@ -183,6 +183,7 @@
 			</Item>
 			<Item Name="Close PJVS.vi" Type="VI" URL="../General PJVS driver/Close PJVS.vi"/>
 			<Item Name="Initialize PJVS.vi" Type="VI" URL="../General PJVS driver/Initialize PJVS.vi"/>
+			<Item Name="PJVS driver globals.vi" Type="VI" URL="../General PJVS driver/PJVS driver globals.vi"/>
 			<Item Name="PJVS manual control GUI.vi" Type="VI" URL="../General PJVS driver/PJVS manual control GUI.vi"/>
 			<Item Name="Start PJVS.vi" Type="VI" URL="../General PJVS driver/Start PJVS.vi"/>
 			<Item Name="Stop PJVS.vi" Type="VI" URL="../General PJVS driver/Stop PJVS.vi"/>
@@ -207,12 +208,15 @@
 				<Item Name="SS measurement.ctl" Type="VI" URL="../SS Measurement/Type definitions/SS measurement.ctl"/>
 				<Item Name="SS run.ctl" Type="VI" URL="../SS Measurement/Type definitions/SS run.ctl"/>
 			</Item>
+			<Item Name="SS measurements.vi" Type="VI" URL="../SS Measurement/SS measurements.vi"/>
 			<Item Name="SS readings.vi" Type="VI" URL="../SS Measurement/SS readings.vi"/>
 			<Item Name="SS runs.vi" Type="VI" URL="../SS Measurement/SS runs.vi"/>
 		</Item>
 		<Item Name="SS Utilities" Type="Folder">
 			<Item Name="Copy CE template files for SS.vi" Type="VI" URL="../SS Utilities/Copy CE template files for SS.vi"/>
 			<Item Name="Create CE measurements for SS.vi" Type="VI" URL="../SS Utilities/Create CE measurements for SS.vi"/>
+			<Item Name="Make SS run data folder.vi" Type="VI" URL="../SS Utilities/Make SS run data folder.vi"/>
+			<Item Name="Prepare SS folders and files.vi" Type="VI" URL="../SS Utilities/Prepare SS folders and files.vi"/>
 			<Item Name="Save SS measurement.vi" Type="VI" URL="../SS Utilities/Save SS measurement.vi"/>
 			<Item Name="SS Calculate.vi" Type="VI" URL="../SS Utilities/SS Calculate.vi"/>
 		</Item>
@@ -263,9 +267,6 @@
 			<Item Name="Wait with references.vi" Type="VI" URL="../Utilities/Wait with references.vi"/>
 		</Item>
 		<Item Name="afg_test.vi" Type="VI" URL="../../../../afg_test.vi"/>
-		<Item Name="Make SS run data folder.vi" Type="VI" URL="../SS Utilities/Make SS run data folder.vi"/>
-		<Item Name="Prepare SS folders and files.vi" Type="VI" URL="../SS Utilities/Prepare SS folders and files.vi"/>
-		<Item Name="SS measurements.vi" Type="VI" URL="../SS Measurement/SS measurements.vi"/>
 		<Item Name="test_33600A.vi" Type="VI" URL="../test_33600A.vi"/>
 		<Item Name="test_F5730.vi" Type="VI" URL="../test_F5730.vi"/>
 		<Item Name="testoct.vi" Type="VI" URL="../testoct.vi"/>

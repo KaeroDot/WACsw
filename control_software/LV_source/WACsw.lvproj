@@ -24,8 +24,9 @@
 			<Item Name="Type definitions" Type="Folder">
 				<Item Name="CE measurement.ctl" Type="VI" URL="../CE Measurement/Type definitions/CE measurement.ctl"/>
 			</Item>
-			<Item Name="CE Do Single Measurement.vi" Type="VI" URL="../CE Measurement/CE Do Single Measurement.vi"/>
 			<Item Name="CE Measure.vi" Type="VI" URL="../CE Measurement/CE Measure.vi"/>
+			<Item Name="CE Reading.vi" Type="VI" URL="../CE Measurement/CE Reading.vi"/>
+			<Item Name="CE Run.vi" Type="VI" URL="../CE Measurement/CE Run.vi"/>
 		</Item>
 		<Item Name="CE Utilities" Type="Folder">
 			<Item Name="Template related" Type="Folder">

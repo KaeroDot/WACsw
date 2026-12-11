@@ -259,6 +259,7 @@
 			<Item Name="Process TWM result.vi" Type="VI" URL="../Utilities/Process TWM result.vi"/>
 			<Item Name="Read settings from file.vi" Type="VI" URL="../Utilities/Read settings from file.vi"/>
 			<Item Name="Replace or Add DBL.vi" Type="VI" URL="../Utilities/Replace or Add DBL.vi"/>
+			<Item Name="Replace or Add Path.vi" Type="VI" URL="../Utilities/Replace or Add Path.vi"/>
 			<Item Name="Replace or Add PJVS values into array of clusters.vi" Type="VI" URL="../Utilities/Replace or Add PJVS values into array of clusters.vi"/>
 			<Item Name="Replace or Add U32.vi" Type="VI" URL="../Utilities/Replace or Add U32.vi"/>
 			<Item Name="Save settings to file.vi" Type="VI" URL="../Utilities/Save settings to file.vi"/>

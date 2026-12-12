@@ -113,7 +113,6 @@ function [M_SS, FR_fit, CE_fit] = read_M_SS_from_sampled_data(SS_info_filename, 
 
     % add verbosity, plot, label, plot_visible, output_path fields to M_SS:
     M_SS.verbose.v = verbose;
-    N
     M_SS.label.v = SS_info_filename;
     M_SS.verbose.v = verbose;
     M_SS.plot.v = verbose;

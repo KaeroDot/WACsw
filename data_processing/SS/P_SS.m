@@ -93,7 +93,7 @@ function [A_rms_full, A_fft_full, y_without_nans] = P_SS(M_SS, FR_fit, CE_fit);
 
     % Calculate results from whole data %<<<2
     y_reconstructed = mean(y, 1);
-    A_rms_full = sqrt(mean(y_reconstructed.^2));
+    A_rms_full = sqrt(mean(y_reconstructed.^2)); % XXX this suppose integer number of signal periods in the whole record, otherwise it is not correct! TODO
     % remove nans to calculate FFT:
     y_without_nans = mean(y_reconstructed, 1);
     y_without_nans(isnan(y_without_nans)) = [];
@@ -121,7 +121,7 @@ function [A_rms_full, A_fft_full, y_without_nans] = P_SS(M_SS, FR_fit, CE_fit);
 
         % Calculate amplitude
         % amplitude from RMS:
-        A_rms(p) = sqrt(mean(y_avg .^ 2));
+        A_rms(p) = sqrt(mean(y_avg .^ 2));  % XXX this suppose integer number of signal periods in the whole record, otherwise it is not correct! TODO
     end % for p = 1:trianginrecord
 
     % Verbose info and figure %<<<1

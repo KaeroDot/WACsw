@@ -81,9 +81,19 @@ Processing functions return fit structures for correction application:
 - Use `isOctave()` helper function (see `check_and_set_environment.m`) for conditional code
 - Avoid MATLAB-only functions; avoid GNU Octave only functions; avoid Octave code extensions to keep compatibility with Matlab,
 
+### Code style preferences
+
+#### scripts in M language
+
+- Overall description and help of the function or script file is inserted at the beginning of the script, before any code.
+- If possible, parsing and checking of input parameters is done at the beginning of the script, before any calculations.
+- Function files should contain demo and tests in GNU Octave style and placed at the end of the file.
+
 ### Verbosity Control in Data Processing
 
-All major functions accept `verbose` parameter (0/1 or false/true):
+All major functions accept `verbose` parameter (0/1 or false/true). Verbose
+parameter should be always the last one, and should be optional. If not
+provided, default value is 0 (no verbose output).
 
 ## External Dependencies
 

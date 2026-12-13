@@ -1,5 +1,21 @@
-function [M_SS, FR_fit, CE_fit] = read_M_SS_from_sampled_data(SS_info_filename, verbose)
+% Load SS measurement data, single reading, from a sampled data file and its associated info file.
+
+function [M_SS, FR_fit, CE_fit] = read_M_SS_from_sampled_data(SS_info_filename, reading_index, verbose)
     % Check inputs %<<<1
+    % check the SS_info_filename exists and print error if not
+    if ~isfile(SS_info_filename)
+        error('read_M_SS_from_sampled_data: info file %s does not exist!', SS_info_filename);
+    end
+    % check reading index:
+    if ~exist('reading_index', 'var')
+        error('read_M_SS_from_sampled_data: reading index must be an integer 1 to N, (N: number of readings in the info file).');
+    end
+    if ~isnumeric(reading_index) || ~isreal(reading_index) || ~isscalar(reading_index) || ...
+            ~isfinite(reading_index) || reading_index ~= fix(reading_index) || ...
+            reading_index < 1
+        error('read_M_SS_from_sampled_data: reading index must be an integer 1 to N, (N: number of readings in the info file).');
+    end
+    % check verbose:
     if ~exist('verbose', 'var')
         verbose = 0;
     end
@@ -8,10 +24,6 @@ function [M_SS, FR_fit, CE_fit] = read_M_SS_from_sampled_data(SS_info_filename, 
     end
     % ensure verbose is logical:
     verbose = ~(~(verbose));
-    % check the SS_info_filename exists and print error if not
-    if ~isfile(SS_info_filename)
-        error('read_M_SS_from_sampled_data: info file %s does not exist!', SS_info_filename);
-    end
 
     % M_SS.A             M_SS.f             M_SS.fs            M_SS.ph            M_SS.Re            M_SS.t             M_SS.waveformtype  
     % M_SS.A_envelope    M_SS.f_envelope    M_SS.f_step        M_SS.ph_envelope   M_SS.Rs            M_SS.Upjvs         M_SS.y             
@@ -23,10 +35,11 @@ function [M_SS, FR_fit, CE_fit] = read_M_SS_from_sampled_data(SS_info_filename, 
     SS_info_dir = fileparts(SS_info_filename);
     % load SS session data:
     SS_info = infoload(SS_info_filename);
+    directories = infogettextmatrix(SS_info, 'TWM data directory relative');
     % get PJVS step voltages of 1 period:
     M_SS.Upjvs1period.v = infogetmatrix(SS_info, 'Set PJVS reference voltages (1 period, V)');
     % get PJVS frequency:
-    % TODO step frequency or envelope frequency?
+    % TODO: step frequency or envelope frequency?
     M_SS.f_envelope.v = infogetnumber(SS_info, 'Set PJVS frequency (Hz)');
     M_SS.f_step.v = M_SS.f_envelope.v .* numel(M_SS.Upjvs1period.v);
     M_SS.f.v = infogetnumber(SS_info, 'Signal frequency (Hz)');
@@ -78,7 +91,7 @@ function [M_SS, FR_fit, CE_fit] = read_M_SS_from_sampled_data(SS_info_filename, 
 
     % sampled data:
     % get directory with sampled data:
-    TWM_data_directory_relative = infogettext(SS_info, 'TWM data directory relative');
+    TWM_data_directory_relative = directories{reading_index};
     % Convert Windows-style backslashes to system-dependent file separator
     TWM_data_directory_relative = strrep(TWM_data_directory_relative, '\', filesep);
     % load TWM session info file:
@@ -107,7 +120,7 @@ function [M_SS, FR_fit, CE_fit] = read_M_SS_from_sampled_data(SS_info_filename, 
     trianglesinrecord = L./M_SS.fs.v.*M_SS.f_envelope.v;
     M_SS.Upjvs.v = repmat(M_SS.Upjvs1period.v, 1, trianglesinrecord);
 
-    % time vector (TODO think out if really needed for next processing)
+    % time vector (TODO: think out if really needed for next processing)
     M_SS.t.v = [0 : numel(M_SS.y.v) - 1] ./ M_SS.fs.v;
     M_SS.t.v = reshape(M_SS.t.v, size(M_SS.y.v));
 

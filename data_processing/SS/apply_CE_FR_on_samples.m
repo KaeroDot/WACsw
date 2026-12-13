@@ -113,7 +113,7 @@ function y_filtered = apply_CE_FR_on_samples(M_SS, FR_fit, CE_fit, direction, ve
         end
 
         % plot figure showing full filter in frequency domain %<<<2
-        figure;
+        figure('visible', M_SS.plot_visible.v);
         hold on
         plot(f.v, abs(CE_gain), '-b');
         plot(f.v, abs(FR_gain.v), '-r');
@@ -122,10 +122,11 @@ function y_filtered = apply_CE_FR_on_samples(M_SS, FR_fit, CE_fit, direction, ve
         xlabel('Frequency (Hz)');
         ylabel('Filter Magnitude');
         title(sprintf('apply_CE_FR_on_samples.m\nDFT Filter in Frequency Domain\n%s', direction_str), 'interpreter', 'none');
+        % TODO: saving plots
         hold off
 
         % plot time domain signals %<<<2
-        figure;
+        figure('visible', M_SS.plot_visible.v);
         hold on
         plot(M_SS.t.v, y_old - M_SS.y.v, '-r');
         legend('filtered - original samples');
@@ -133,6 +134,7 @@ function y_filtered = apply_CE_FR_on_samples(M_SS, FR_fit, CE_fit, direction, ve
         ylabel('Amplitude (V)');
         title(sprintf('apply_CE_FR_on_samples.m\nDifference between original and filtered samples.\n%s', direction_str), 'interpreter', 'none');
         hold off
+        % TODO: saving plots
     end % if verbose
 
 end % function apply_CE_FR_on_samples

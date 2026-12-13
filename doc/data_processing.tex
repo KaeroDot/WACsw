@@ -1,0 +1,45 @@
+\section{Overview}
+
+The data processing software evaluates measurements made with a PJVS,
+a programmable Josephson voltage standard. The frequency response (FR)
+measurement characterizes the digitizer response as a function of frequency. The cable error
+(CE) measurement compares the voltage measured through two cable paths. The
+digitizer gain (DG) measurement uses PJVS reference voltages to calibrate the
+digitizer. The sub-sampling (SS) measurement reconstructs the voltage of the
+device under test from samples measured against the PJVS reference.
+
+Functions named \texttt{G\_FR}, \texttt{G\_CE}, \texttt{G\_DG}, and
+\texttt{G\_SS} generate simulated measurements; the corresponding
+\texttt{P\_} functions process measurements. Measurement structures contain
+quantities with a value field \texttt{.v} and, where provided, an uncertainty
+field \texttt{.u}. The FR and CE processors produce fits used to correct SS
+samples. Although digitizer gain calibration is part of the measurement
+workflow, the current \texttt{P\_SS} interface does not accept a DG fit.
+The CE calculation uses the FR fit to correct its digitizer readings. The DG
+calculation is separate from FR and CE; SS uses the FR and CE results after
+those measurements have been processed.
+
+The following sections list the MATLAB and Octave files by their paths relative
+to the \path{data_processing} directory. Each entry describes its purpose,
+inputs and outputs; equations are given for the calculations or referenced
+from the relevant workflow. Test and data-format utilities do not introduce a
+measurement equation unless stated otherwise.
+
+\newcommand{\dpindexpath}[1]{{\small\path{#1}}}
+\newcommand{\dpfile}[1]{%
+	\addcontentsline{dpf}{subsection}{\protect\dpindexpath{#1}}%
+	\par\medskip\noindent{\footnotesize\path{#1}}\par\nobreak}
+
+\section{List of data processing files}
+The following list gives each file's path relative to \path{data_processing}
+and the page containing its description.
+\makeatletter
+{\renewcommand*{\l@subsection}{\@dottedtocline{2}{1em}{1.5em}}%
+\@starttoc{dpf}}
+\makeatother
+
+\input{data_processing_FR.tex}
+\input{data_processing_CE.tex}
+\input{data_processing_DG.tex}
+\input{data_processing_SS.tex}
+\input{data_processing_utilities.tex}

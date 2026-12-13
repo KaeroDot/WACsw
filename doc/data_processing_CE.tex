@@ -1,0 +1,70 @@
+\section{Cable error}
+\label{sec:dp_ce}
+\addcontentsline{dpf}{section}{Cable error}
+
+At each frequency, the CE processor pairs a reading through the longer cable
+with one through the shorter cable. For fitted digitizer gain $G(f)$ it
+multiplies each amplitude by $2-G(f)$, a first-order inverse approximation,
+before forming the longer-to-shorter voltage ratio $r$.
+For multiple frequency points, the fitted model is
+\begin{equation}
+ r(f)=1+2\pi^2\left(\frac{f\,\Delta L}{\nu}\right)^2,
+ \label{eq:dp_ce}
+\end{equation}
+where $\Delta L$ is the cable-length difference in metres and $\nu$ is the
+fitted propagation speed in metres per second. The fit is made to $r-1$ and
+accepts speeds between zero and the speed of light. For a single frequency or
+a nonphysical fitted speed the code instead uses the arithmetic mean ratio,
+constant with frequency. The model is a low-frequency approximation for nearly
+zero source impedance and high load impedance; CE uncertainty propagation is
+not implemented in the processor.
+
+\subsection{CE files and descriptions}
+\dpfile{CE/P_CE.m}
+Processes a CE structure containing paired amplitudes, frequencies, cable
+lengths and an FR fit. It corrects the amplitudes, fits the ratio using
+equation~\eqref{eq:dp_ce}, returns \texttt{CE\_fit} and saves it to a MAT file.
+
+\dpfile{CE/G_CE.m}
+Simulates a CE measurement using an FR fit and source, cable and sampling
+parameters. It returns an \texttt{M\_CE} structure with paired readings for
+testing the measurement calculation.
+
+\dpfile{CE/CE_fit_make.m}
+Fits a CE model to frequencies, two amplitude vectors and their cable lengths.
+It returns the model and parameters, using equation~\eqref{eq:dp_ce} or the
+constant-ratio fallback described above.
+
+\dpfile{CE/CE_fit_evaluate.m}
+Evaluates a CE fit at requested frequencies and returns the predicted voltage
+ratios. The result follows the model or constant stored in the input fit.
+
+\dpfile{CE/CE_fits_interpolate.m}
+Accepts multiple CE fits and is intended to combine their parameters. The
+current implementation writes the calculated mean into a different variable
+from the returned structure, so its output retains the first fit's parameters;
+time-dependent interpolation is not implemented.
+
+\dpfile{CE/simulate_cable.m}
+Simulates the end-to-source voltage ratio from frequency and cable length.
+It applies equation~\eqref{eq:dp_ce} to the absolute length and uses fixed
+per-unit-length inductance and capacitance to obtain propagation speed.
+
+\dpfile{CE/AC_source_error_simulator.m}
+Simulates source amplitude error versus nominal frequency, amplitude and time.
+The output is a simulated source amplitude with fixed model parameters and
+drift; it provides input to simulated CE measurements.
+
+\dpfile{CE/check_gen_M_CE.m}
+Creates or completes a CE measurement structure from an optional existing
+structure. It returns initialized fields without a measurement calculation.
+
+\dpfile{CE/read_M_CE_from_spreadsheet.m}
+Reads a CE measurement spreadsheet into \texttt{M\_CE}. The spreadsheet
+path is the input and the measurement structure is the output; fitting is
+performed separately.
+
+\dpfile{CE/selftest_CE.m}
+Runs simulated FR and CE measurements and processing. Its configured
+simulation supplies the inputs and its outputs include CE fits and diagnostic
+plots or console results.

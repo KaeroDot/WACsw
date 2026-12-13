@@ -1,0 +1,112 @@
+\section{Sub-sampling}
+\label{sec:dp_ss}
+\addcontentsline{dpf}{section}{Sub-sampling}
+
+The SS measurement samples the difference between the DUT signal and the
+stepped PJVS reference. The recorded values are scaled by the session gain
+and offset, then corrected using the FR and CE fits. In the correction
+direction currently used by \texttt{P\_SS}, the implementation multiplies
+the discrete Fourier transform of the samples by the product of the evaluated
+FR and CE responses and takes the real part of the inverse transform. Its
+frequency grid and filter construction assume an even sample count; the
+source notes that the filter construction requires further verification.
+For $N$ input samples $y_j$, the code evaluates
+\begin{equation}
+ H_k=G_{\mathrm{FR}}(k f_s/N)\,r_{\mathrm{CE}}(k f_s/N),
+ \qquad k=0,\ldots,N/2-1,
+\end{equation}
+then constructs $H_{\mathrm{sym}}=[H_0,\ldots,H_{N/2-1},
+H_{N/2-1},\ldots,H_0]$ and obtains the corrected samples from
+$\operatorname{Re}\{\operatorname{IDFT}[\operatorname{DFT}(y)H_{\mathrm{sym}}]\}$.
+When simulating the effect instead, the function uses the reciprocal of each
+nonempty fit. Uncertainty of this filtering is not propagated.
+
+After correction, samples outside $-0.1<y\leq 0.1$ V and samples at PJVS
+step transitions are discarded. The PJVS reference voltage is subtracted from
+each remaining sample as implemented. With $x_{ij}$ denoting the resulting
+sample at position $j$ in step $i$, the reconstructed sample $\bar x_j$ is
+the mean over available steps. For a reconstructed record of $N$ samples, the
+reported RMS result is
+\begin{equation}
+ A_{\mathrm{rms}}=\sqrt{\frac{1}{N}\sum_{j=0}^{N-1}\bar x_j^2}.
+ \label{eq:dp_ss_rms}
+\end{equation}
+The FFT result is the amplitude at the specified DUT frequency. With the
+rectangular window used by \texttt{P\_SS}, the spectrum function reports
+$2|X_k|/N$ at non-DC bins, where $X_k$ is the DFT of the reconstructed
+samples after removing NaNs. Its DC bin is normalized separately. The
+processor requires integer numbers of samples per DUT period, PJVS step and
+PJVS envelope period, and integer numbers of DUT periods per step. The FFT
+frequency is selected by exact equality with the specified frequency.
+
+The measurement wrapper normally processes all readings and averages the
+result arrays. The implementation indexes those arrays by reading number:
+when only reading $i>1$ is requested, the array grows with leading zero
+elements and the reported mean includes them. This is a current limitation,
+not an average of additional measurements. The SS processor does not apply
+the separately calculated DG fit.
+
+\subsection{SS files and descriptions}
+\dpfile{SS/P_SS.m}
+Processes one SS measurement structure with FR and CE fits. It returns an RMS
+result, a spectral amplitude and reconstructed samples after NaN removal;
+equation~\eqref{eq:dp_ss_rms} describes the RMS calculation. Configured
+diagnostic files and plots are also produced.
+
+\dpfile{SS/process_SS_measurement.m}
+Loads and processes all readings or one selected reading from an info file.
+It returns arrays and their means for RMS and FFT amplitudes and prints them
+for the control software. The selected-reading indexing limitation described
+above must be considered when interpreting its means.
+
+\dpfile{SS/read_M_SS_from_sampled_data.m}
+Reads a selected reading's session metadata and raw samples from an SS info
+file and loads or calculates the FR and CE fits. It returns \texttt{M\_SS},
+\texttt{FR\_fit} and \texttt{CE\_fit}; session gain and offset convert raw
+samples to volts.
+
+\dpfile{SS/apply_CE_FR_on_samples.m}
+Applies or removes modeled FR and CE effects in the DFT domain. Inputs are
+sample data, the two fits and direction; the output is a filtered sample
+vector. Its correction-direction convention and even-length assumption are
+described above.
+
+\dpfile{SS/ampphspectrum.m}
+Calculates a one-sided amplitude and phase spectrum from samples and sampling
+frequency, with optional window and padding. It returns frequencies,
+amplitudes, phases and window coefficients; the SS call uses a rectangular
+window and the normalization described above.
+
+\dpfile{SS/G_SS.m}
+Simulates a sub-sampling measurement from a supplied measurement structure or
+one of the predefined parameter sets. It returns simulated \texttt{M\_SS}
+data including the sampled signal and PJVS waveform.
+
+\dpfile{SS/pjvs_triangle_generator.m}
+Generates a coherent stepped triangular PJVS waveform for configured sampling,
+frequency, amplitude and PJVS properties. It returns the generated waveform
+and associated reference data for simulation.
+
+\dpfile{SS/check_gen_M_SS.m}
+Creates or fills the SS measurement structure from optional existing fields.
+It returns the initialized structure and does not compute a measurement.
+
+\dpfile{SS/conditions_M_SS.m}
+Constructs a set of SS measurement conditions using hard-coded DUT, sampling
+and PJVS parameters. It accepts and returns an \texttt{M\_SS} structure,
+including calculated step and coherence settings.
+
+\dpfile{SS/conditions2_M_SS.m}
+Provides an alternative set of hard-coded SS conditions and checks for
+coherent sampling. It accepts and returns an \texttt{M\_SS} structure and
+is a configuration example rather than a measured result.
+
+\dpfile{SS/selftest_SS.m}
+Runs simulated DG, FR, CE and SS processing using configured parameters. It
+prints and plots results against the simulated nominal value; the script notes
+that DG correction is not applied to the measurement.
+
+\dpfile{SS/test_example_data.m}
+An older example script intended to process stored samples and transfer data.
+It reads example files and produces diagnostic results or plots, but its
+\texttt{P\_SS} call uses an older interface and needs review before use.

@@ -1,0 +1,73 @@
+\section{Digitizer gain}
+\label{sec:dp_dg}
+\addcontentsline{dpf}{section}{Digitizer gain}
+
+The digitizer record is divided into PJVS voltage steps. Samples near the
+beginning and end of the record and each step may be rejected. For the
+remaining $n_i$ samples in step $i$, the code computes their mean $\bar y_i$,
+sample standard deviation $s_i$ and type-A estimate $u_i=s_i/\sqrt{n_i}$.
+The measured means are aligned with the periodic PJVS reference voltages
+$U_i$ and fitted to the linear model
+\begin{equation}
+ \bar y_i = a+b U_i,
+ \label{eq:dp_dg}
+\end{equation}
+where $a$ is offset in volts and $b$ is dimensionless gain. A weighted
+least-squares fit uses the segment uncertainties. For positive $u_i$ its
+objective is
+\begin{equation}
+ \sum_i \frac{(\bar y_i-a-bU_i)^2}{u_i^2}.
+\end{equation}
+The local fallback used when QWTB is unavailable or fails is marked
+unvalidated in the source; it replaces nonpositive uncertainties by one.
+
+\subsection{DG files and descriptions}
+\dpfile{DG/P_DG.m}
+Processes a sampled DG measurement and its PJVS reference sequence. It finds
+and trims segments, aligns their reference voltages and returns the fitted
+digitizer calibration and, when detected, transition masks. The fit is
+equation~\eqref{eq:dp_dg}.
+
+\dpfile{DG/G_DG.m}
+Simulates a sampled PJVS measurement from waveform, noise and digitizer
+polynomial parameters. It returns \texttt{M\_DG} for processing and applies
+the configured nonlinearity to the simulated input voltage.
+
+\dpfile{DG/adc_pjvs_calibration.m}
+Fits offset and gain to reference voltages, segment means and their standard
+uncertainties. It returns coefficients, fitted values and estimated
+uncertainties using equation~\eqref{eq:dp_dg}.
+
+\dpfile{DG/pjvs_ident_segments.m}
+Identifies PJVS step boundaries from sampled voltages, record masks and the
+expected segment length. It returns sample indices for the subsequent
+segmentation; the identification is heuristic.
+
+\dpfile{DG/pjvs_ident_Uref.m}
+Matches one period of reference step voltages to measured segment means. Its
+output is the repeated, phase-aligned reference sequence for the record.
+
+\dpfile{DG/pjvs_split_segments.m}
+Splits the input record at the identified boundaries and rejects specified
+record and transition samples. It returns segment samples, means, standard
+deviations and standard errors as described above.
+
+\dpfile{DG/pjvs_find_PR.m}
+Searches for the number of transition samples to reject at the beginning and
+end of each segment. It takes the waveform, segment boundaries and sampling
+configuration and returns the selected masks.
+
+\dpfile{DG/pjvs_adev.m}
+Optionally evaluates overlapping Allan deviation of segment data using QWTB.
+Inputs are segment samples, reference values and diagnostic settings; its
+outputs are diagnostic plots when enabled, not calibration coefficients.
+
+\dpfile{DG/read_M_DG_from_sampled_data.m}
+Reads DG information and sampled data into \texttt{M\_DG}. The input is a
+measurement info-file path; the output contains scaled voltages and the
+metadata needed for segment processing.
+
+\dpfile{DG/selftest_DG.m}
+Exercises simulated DG generation and processing using configured parameters.
+It reports or plots the fitted gain and offset for comparison with the
+simulation; the calibration follows equation~\eqref{eq:dp_dg}.

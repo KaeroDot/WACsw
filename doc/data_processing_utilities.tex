@@ -1,0 +1,127 @@
+\section{Shared processing and evaluation}
+\addcontentsline{dpf}{section}{Shared processing and evaluation}
+
+For PJVS simulation, the voltage per quantum step is
+\begin{equation}
+ V_s=\frac{f_{\mathrm{mw}}}{K_J},\qquad K_J=\frac{2e}{h},
+ \label{eq:dp_josephson}
+\end{equation}
+where $f_{\mathrm{mw}}$ is the microwave frequency, $e$ the elementary charge,
+and $h$ the Planck constant. A step with quantum number $n$ has voltage
+$nV_s$. For coherent sampling, a record of $N$ samples at sampling frequency
+$f_s$ contains an integer $M$ periods of a signal at $f=Mf_s/N$.
+
+\subsection{Shared files and descriptions}
+\dpfile{pjvs_wvfrm_generator.m}
+Simulates a sampled PJVS waveform from signal amplitude and frequency,
+segment and microwave frequencies, sampling parameters and noise. It returns
+the waveform, quantum numbers, reference step voltages, switching indices and
+time; quantization follows equation~\eqref{eq:dp_josephson}.
+
+\dpfile{find_nearest_coherent_frequency.m}
+Searches near requested signal frequencies and period counts, subject to
+generator resolution and tolerances. It returns coherent frequencies, period
+counts and sample counts, plus sorted unique solutions, using $f=Mf_s/N$.
+
+\dpfile{make_CE_table.m}
+Creates a CSV table of paired coherent frequencies and period counts for CE
+measurements. It uses hard-coded sampling and frequency settings and writes
+the table to the current directory.
+
+\dpfile{check_and_set_environment.m}
+Sets paths and checks the availability of the correction-data parsing
+dependency. It takes no measurement inputs and returns no measurement result;
+it may load or install an Octave package.
+
+\dpfile{utils/isOctave.m}
+Detects whether the current environment is GNU Octave. It has no measurement
+inputs and returns a logical value; no measurement equation applies.
+
+\subsection{Sensitivity evaluation files and descriptions}
+\dpfile{evaluation/variate_FR_bandwidth.m}
+Investigates how flattening the high-frequency part of FR affects the SS RMS
+result. It uses configured simulated data and saves comparative results and
+plots in the corresponding evaluation-results directory.
+
+\dpfile{evaluation/variate_FR_error.m}
+Investigates the influence of FR slope errors on the SS RMS result. It uses
+configured simulations and saves the resulting comparisons and plots.
+
+\dpfile{evaluation/variate_FR_regions_SS_errors.m}
+Investigates how the number of FR fit regions affects simulated SS RMS
+results. It uses configured region counts and saves comparisons and plots;
+some calls use an older \texttt{P\_SS} interface and require review before use.
+
+\subsection{Info-format files and descriptions}
+The following utilities represent measurement metadata as text or parsed
+structures. They do not apply a measurement equation. In each getter, the
+inputs are an info string or parsed structure, a key and optional section
+path; the output is the requested value. In each setter, the inputs are a key,
+value and optional existing info string and section path; the output is the
+updated info string.
+
+\dpfile{utils/info/infogetnumber.m}
+Reads a numeric scalar from a keyed info entry. It returns the parsed number.
+
+\dpfile{utils/info/infogettext.m}
+Reads a text scalar from a keyed info entry. It returns the text value.
+
+\dpfile{utils/info/infogetmatrix.m}
+Reads a numeric matrix from a named matrix block. It returns the numeric
+matrix.
+
+\dpfile{utils/info/infogettextmatrix.m}
+Reads a text matrix from a named matrix block. It returns the parsed text
+matrix, such as a list of sample directories.
+
+\dpfile{utils/info/infogettime.m}
+Reads an ISO-formatted time from a keyed entry. It returns seconds relative
+to the epoch.
+
+\dpfile{utils/info/infogettimematrix.m}
+Reads ISO-formatted times from a named matrix block. It returns a matrix of
+times in seconds relative to the epoch.
+
+\dpfile{utils/info/infogetsection.m}
+Extracts a named info section. It returns the section text and its end
+position.
+
+\dpfile{utils/info/infosetnumber.m}
+Formats or updates a keyed numeric scalar. It returns an info string.
+
+\dpfile{utils/info/infosettext.m}
+Formats or updates a keyed text value. It returns an info string.
+
+\dpfile{utils/info/infosetmatrix.m}
+Formats or updates a named numeric matrix. It returns an info string.
+
+\dpfile{utils/info/infosettextmatrix.m}
+Formats or updates a named text matrix. It returns an info string.
+
+\dpfile{utils/info/infosettime.m}
+Formats or updates a keyed time as an ISO timestamp. It returns an info string.
+
+\dpfile{utils/info/infosettimematrix.m}
+Formats or updates a named matrix of times as ISO timestamps. It returns an
+info string.
+
+\dpfile{utils/info/infosetsection.m}
+Formats or updates an info section from its name and text. It returns an info
+string that can contain nested metadata.
+
+\dpfile{utils/info/infoload.m}
+Reads an info file from a path and returns its contents as text. Optional
+arguments control filename extension handling.
+
+\dpfile{utils/info/infosave.m}
+Writes an info string to a specified file. It returns a success indication;
+optional arguments control extension and overwrite behavior.
+
+\dpfile{utils/info/infoparse.m}
+Parses an info string into a structure of sections and, depending on mode,
+matrix or scalar entries. Its inputs are the text and parsing mode; its
+output is the parsed metadata structure.
+
+\dpfile{utils/info/strsplit.m}
+Splits input text at a specified delimiter. It returns the resulting cell
+array of text fragments and is a compatibility helper.

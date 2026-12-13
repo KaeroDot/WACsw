@@ -1,0 +1,143 @@
+\section{Frequency response}
+\label{sec:dp_fr}
+\addcontentsline{dpf}{section}{Frequency response}
+
+The measurement alternates a frequency of interest $f_m$ with a reference
+frequency $f_r$. For digitizer amplitudes $D$, DC outputs $U$ of the thermal
+transfer standard, and its relative AC--DC differences $\delta$, the processor
+calculates the relative digitizer response
+\begin{equation}
+ R(f_m)=\frac{D_m}{D_r}\frac{U_r}{U_m}
+        \frac{1+\delta_m}{1+\delta_r}.
+ \label{eq:dp_fr_ratio}
+\end{equation}
+The quantities $D$ and $U$ are voltages, $\delta$ and $R$ are dimensionless,
+and the frequencies are in hertz. The underlying measurement model is
+described in Chapter~\ref{ch:frequency_response}. Assuming independent inputs,
+the code combines the uncertainties of the six factors in quadrature:
+\begin{equation}
+ \left(\frac{u(R)}{R}\right)^2 =
+ \sum_{i\in\{m,r\}}\left[
+ \left(\frac{u(D_i)}{D_i}\right)^2+
+ \left(\frac{u(U_i)}{U_i}\right)^2+
+ \left(\frac{u(\delta_i)}{1+\delta_i}\right)^2\right].
+ \label{eq:dp_fr_uncertainty}
+\end{equation}
+
+The fitted response is a piecewise spline in normalized frequency $f/f_s$,
+where $f_s$ is the sampling frequency. The fit code generates randomized
+response data as $R_i^{*}=R_i+z_i u(R_i)$, with independent standard normal
+$z_i$, and refits them. Its present setting is one randomized fit; this is not
+enough to characterize a Monte Carlo uncertainty reliably. The unrandomized
+fit and randomized coefficients are retained separately.
+
+\subsection{FR files and descriptions}
+\dpfile{FR/P_FR.m}
+Processes paired digitizer and transfer-standard readings. Inputs are
+\texttt{M\_FR} and the AC--DC correction data; outputs are frequencies,
+response with uncertainty, source-stability readings and \texttt{FR\_fit},
+also saved to a MAT file. Equation~\eqref{eq:dp_fr_ratio} gives the response.
+
+\dpfile{FR/G_FR.m}
+Simulates an FR measurement from source and digitizer parameters and a model
+of the transfer standard. It returns \texttt{M\_FR} and the simulated response;
+its synthetic readings can be processed using the same ratio as measured data.
+
+\dpfile{FR/check_gen_M_FR.m}
+Initializes or completes the FR measurement structure. The optional input is
+an existing structure and the output is the completed structure; it performs
+no measurement calculation.
+
+\dpfile{FR/read_M_FR_from_spreadsheet.m}
+Reads an FR measurement spreadsheet and converts its contents to
+\texttt{M\_FR}. The input is the spreadsheet path and the output is the
+measurement structure; no FR fit is calculated here.
+
+\dpfile{FR/get_ACDC_corrections.m}
+Evaluates transfer-standard correction data at the measurement conditions in
+\texttt{M\_FR}. It returns AC--DC differences, their uncertainties and the
+loaded correction structure for use in equation~\eqref{eq:dp_fr_ratio}.
+
+\dpfile{FR/piecewise_FR_fit.m}
+Fits measured relative response and its uncertainty using the frequencies,
+sampling frequency and fit-region count in \texttt{M\_FR}. Its output is the
+spline fit, breakpoints and randomized coefficients described above.
+
+\dpfile{FR/piecewise_FR_evaluate.m}
+Evaluates an FR spline at requested frequencies normalized by the sampling
+frequency. It accepts a fit and optional randomization count and returns gain
+values and, when available, results from randomized fits.
+
+\dpfile{FR/NI5922_FR_simulator.m}
+Evaluates a model based on fitted NI 5922 response data. Inputs are frequencies,
+sampling frequency and optional randomization; outputs represent simulated
+gain and associated realizations or uncertainty.
+
+\dpfile{FR/ACDC_simulator.m}
+Simulates a thermal transfer standard for given frequencies and produces
+AC--DC differences, DC voltages and a correction-data path. Its model is
+limited to 10 Hz--10 MHz and does not implement voltage dependence.
+
+\dpfile{FR/correction_load_acdctransfer.m}
+Loads a transfer-standard correction description from an info file. It
+returns a correction structure and supplies neutral defaults for missing
+parameters; it does not calculate the measured FR.
+
+\dpfile{FR/correction_load_table.m}
+Loads tabulated correction quantities and their axes from a CSV file or
+provided values. The output is a correction-table structure used by the
+transfer-standard calculation.
+
+\dpfile{FR/correction_interp_table.m}
+Interpolates a loaded correction table at requested axis values, in one or
+two dimensions. It returns the interpolated table; this is a generated TWM
+utility rather than a separate measurement model.
+
+\dpfile{FR/path_dos2unix.m}
+Converts path separators for the host system. It takes and returns path text
+or a cell array of paths; no measurement equation applies.
+
+\dpfile{FR/recalculate_measurements.m}
+Finds TWM measurements under its configured directory and recalculates missing
+results using TWM's weighted RMS algorithm. It reads stored measurements and
+writes result files; it requires the configured external TWM installation.
+
+\dpfile{FR/selftest_FR.m}
+Runs an FR simulation and processing example. It uses simulation defaults and
+produces fits and diagnostic output or plots for comparison with the simulated
+response; the calculation is equation~\eqref{eq:dp_fr_ratio}.
+
+\dpfile{FR/variate_FR_measurement_points.m}
+Investigates how the number of frequency points affects an FR measurement.
+It uses configured simulated data and produces comparisons or plots; it is an
+evaluation script rather than a measurement processor.
+
+\dpfile{FR/variate_FR_regions.m}
+Varies the number of spline regions on simulated FR data and records fit error.
+Its inputs are the configured region range and simulation, and its outputs
+are comparison data and plots.
+
+\dpfile{FR/data_for_FR_response/calculate.m}
+Processes specified historical FR spreadsheets to obtain reference fits for
+simulation. The configured spreadsheets and transfer-standard correction
+file are inputs; the resulting MAT fits and diagnostic plots are outputs.
+
+\dpfile{FR/obtaining_data_for_simulation/curves.m}
+Fits polynomials to embedded response curves for several sampling rates.
+The embedded data and polynomial degrees are inputs; fit data and plots are
+the intended outputs for simulation model preparation.
+
+\dpfile{FR/obtaining_data_for_simulation/curvesacdc.m}
+Works with embedded thermal-converter frequency-response data to prepare or
+inspect a simulated AC--DC curve. Its inputs are the embedded points; its
+outputs are fitted or plotted curve data.
+
+\dpfile{FR/obtaining_data_for_simulation/convert_polynomial_data_to_script.m}
+Converts stored polynomial fit data from a MAT file to an executable data
+script. The MAT file is the input and the generated coefficient script is the
+output; no new measurement is calculated.
+
+\dpfile{FR/obtaining_data_for_simulation/polynomial_data_as_script.m}
+Contains generated polynomial coefficients and associated fit data. It has no
+arguments; executing it places the stored data in the workspace for a
+simulation rather than calculating a measurement result.

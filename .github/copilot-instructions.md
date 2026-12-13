@@ -100,3 +100,8 @@ provided, default value is 0 (no verbose output).
 - **QWTB:** Quantum measurement toolbox for uncertainty analysis. [qwtb.github.io](https://qwtb.github.io/qwtb/)
 - **TWM (TracePQM WattMeter):** Digitizer interface, must run as server. [GitHub: smaslan/TWM](https://github.com/smaslan/TWM)
 - Some TWM functions copied locally (e.g., `correction_interp_table.m`, `correction_load_table.m`)
+
+### Documentation
+
+The documentation of the software (both data procesing and control software) is described in TeX file `main.tex` in directory `doc`.
+The data processing scripts and functions are documented using /Octave style comments. The documentation is generated using `m2html` tool. The documentation is generated in `doc/html` directory.
